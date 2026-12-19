@@ -97,9 +97,10 @@ def build_mingw(log, arguments, targets):
         command = [cmake, "--build", build_dir]
         if arguments.jobs:
             command += ["-j", str(arguments.jobs)]
+        targets += ["PluginUseskills"]
         if "all" not in targets:
             command += ["--target"] + targets
-        log.step("building " + " ".join(targets))
+        log.step("wtf building " + " ".join(targets))
         run(log, command, "build")
     finally:
         lock.release()

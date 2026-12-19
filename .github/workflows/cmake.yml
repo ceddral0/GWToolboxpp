@@ -196,6 +196,11 @@ jobs:
         gzip -kf bin/RelWithDebInfo/GWToolbox.pdb
         gzip -kf bin/RelWithDebInfo/GWToolbox.debug
 
+    - name: Save output
+      uses: actions/upload-artifact@v4
+      with:
+        path: bin/RelWithDebInfo/
+
     - name: Create release
       if: steps.version.outputs.should_release == 'true'
       shell: bash
